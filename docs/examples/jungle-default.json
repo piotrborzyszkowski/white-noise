@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "jungle-default",
+  "name": "Dżungla po deszczu",
+  "place": "jungle",
+  "purpose": "sleep",
+  "density": "some",
+  "master": { "volume": 0.55, "tone": "darker", "eventCeilingDb": 3 },
+  "timer": { "minutes": 45, "fadeOutSeconds": 60 },
+  "layers": [
+    {
+      "id": "leaves",
+      "kind": "bed",
+      "sound": "jungle.leaves_rustle",
+      "role": "main",
+      "volume": 0.8,
+      "movement": "gusts",
+      "muted": false
+    },
+    {
+      "id": "insects",
+      "kind": "bed",
+      "sound": "jungle.night_insects",
+      "role": "background",
+      "volume": 0.3,
+      "movement": "steady",
+      "muted": false
+    },
+    {
+      "id": "noise",
+      "kind": "noise",
+      "color": "pink",
+      "role": "background",
+      "volume": 0,
+      "movement": "steady",
+      "muted": true
+    },
+    {
+      "id": "drops",
+      "kind": "event",
+      "sound": "jungle.leaf_drops",
+      "volume": 0.6,
+      "frequency": "often",
+      "distance": "mid",
+      "rhythm": "irregular",
+      "muted": false
+    },
+    {
+      "id": "bird",
+      "kind": "event",
+      "sound": "jungle.songbird",
+      "volume": 0.6,
+      "frequency": "sometimes",
+      "distance": "far",
+      "rhythm": "bursts",
+      "muted": false
+    },
+    {
+      "id": "monkey",
+      "kind": "event",
+      "sound": "jungle.howler_monkey",
+      "volume": 0.5,
+      "frequency": "very_rare",
+      "distance": "very_far",
+      "rhythm": "irregular",
+      "muted": false
+    },
+    {
+      "id": "thunder",
+      "kind": "event",
+      "sound": "jungle.distant_thunder",
+      "volume": 0.5,
+      "frequency": "very_rare",
+      "distance": "very_far",
+      "rhythm": "irregular",
+      "muted": true
+    }
+  ]
+}

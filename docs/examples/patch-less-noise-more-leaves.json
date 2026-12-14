@@ -1,0 +1,39 @@
+{
+  "summary": "Szum ciszej, liście głośniej, ptak rzadziej",
+  "unknown_requests": [],
+  "ops": [
+    {
+      "op": "adjust",
+      "target": "noise",
+      "sound": null,
+      "volume_step": "quieter",
+      "frequency_steps": null,
+      "distance_steps": null,
+      "rhythm": null,
+      "movement": null,
+      "tone": null
+    },
+    {
+      "op": "adjust",
+      "target": "leaves",
+      "sound": null,
+      "volume_step": "louder",
+      "frequency_steps": null,
+      "distance_steps": null,
+      "rhythm": null,
+      "movement": null,
+      "tone": null
+    },
+    {
+      "op": "adjust",
+      "target": "bird",
+      "sound": null,
+      "volume_step": null,
+      "frequency_steps": -1,
+      "distance_steps": null,
+      "rhythm": null,
+      "movement": null,
+      "tone": null
+    }
+  ]
+}

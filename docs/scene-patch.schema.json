@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene-patch.schema.json",
+  "title": "ScenePatch",
+  "description": "Odpowiedź Luny na poprawkę tekstem. Napisana pod tryb strict Structured Outputs: każde pole jest wymagane, brak wartości to null, additionalProperties: false, a zamiast oneOf jest jeden kształt operacji. Przed użyciem sprawdź aktualne ograniczenia trybu strict w dokumentacji OpenAI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "ops", "unknown_requests"],
+  "properties": {
+    "summary": {
+      "description": "Krótkie zdanie w języku użytkownika, np. 'Liście głośniej, szum ciszej, ptak rzadziej'.",
+      "type": "string"
+    },
+    "unknown_requests": {
+      "description": "Prośby o dźwięki spoza katalogu, np. ['żaby']. Aplikacja zaproponuje wygenerowanie.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "target",
+          "sound",
+          "volume_step",
+          "frequency_steps",
+          "distance_steps",
+          "rhythm",
+          "movement",
+          "tone"
+        ],
+        "properties": {
+          "op": {
+            "description": "adjust = zmiana parametrów; mute/unmute; add_layer (sound wymagane, parametry domyślne z katalogu); remove_layer.",
+            "enum": ["adjust", "mute", "unmute", "add_layer", "remove_layer"]
+          },
+          "target": {
+            "description": "id warstwy z bieżącej sceny albo 'master'. Dla add_layer: nowe id.",
+            "type": "string"
+          },
+          "sound": {
+            "description": "Tylko dla add_layer: id próbki z katalogu. W pozostałych przypadkach null.",
+            "type": ["string", "null"]
+          },
+          "volume_step": {
+            "description": "Aplikacja zamienia na: much_quieter −6 dB, quieter −3 dB, louder +3 dB, much_louder +6 dB.",
+            "enum": ["much_quieter", "quieter", "louder", "much_louder", null]
+          },
+          "frequency_steps": {
+            "description": "Przesunięcie na skali Jak często? Dodatnie = częściej. Tylko dla zdarzeń.",
+            "enum": [-2, -1, 1, 2, null]
+          },
+          "distance_steps": {
+            "description": "Przesunięcie na skali Jak daleko? Dodatnie = dalej. Tylko dla zdarzeń.",
+            "enum": [-2, -1, 1, 2, null]
+          },
+          "rhythm": {
+            "enum": ["irregular", "bursts", "regular", null]
+          },
+          "movement": {
+            "description": "Tylko dla tła i szumu.",
+            "enum": ["steady", "gusts", "waves", null]
+          },
+          "tone": {
+            "description": "Tylko dla target = 'master'.",
+            "enum": ["darker", "neutral", "brighter", null]
+          }
+        }
+      }
+    }
+  }
+}
